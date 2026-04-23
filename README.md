@@ -19,16 +19,7 @@ An MCP server that exposes common `git` commands as tools, built with the [offic
 ## Setup
 
 ```bash
-# 1. Create and activate a virtual environment
-uv venv
-source .venv/bin/activate      # macOS / Linux
-# .venv\Scripts\activate       # Windows
-
-# 2. Install dependencies
-uv pip install -r requirements.txt
-
-# 3. Run the server
-python server.py
+uv run server.py
 ```
 
 > Install `uv` if you don't have it: `curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -36,7 +27,7 @@ python server.py
 ## Inspect / Test with the Dev UI
 
 ```bash
-mcp dev server.py --with "mcp[cli]"
+mcp dev server.py
 ```
 
 The inspector opens in the browser and lets you call every tool manually — no Claude Desktop needed for quick testing.
