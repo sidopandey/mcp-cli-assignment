@@ -1,6 +1,6 @@
 # git-mcp
 
-An MCP server that exposes common `git` commands as tools, built with [FastMCP](https://github.com/jlowin/fastmcp).
+An MCP server that exposes common `git` commands as tools, built with the [official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) (`mcp[cli]`).
 
 ## Tools
 
@@ -19,12 +19,27 @@ An MCP server that exposes common `git` commands as tools, built with [FastMCP](
 ## Setup
 
 ```bash
-# 1. Install dependencies
-pip install -r requirements.txt
+# 1. Create and activate a virtual environment
+uv venv
+source .venv/bin/activate      # macOS / Linux
+# .venv\Scripts\activate       # Windows
 
-# 2. Run the server
+# 2. Install dependencies
+uv pip install -r requirements.txt
+
+# 3. Run the server
 python server.py
 ```
+
+> Install `uv` if you don't have it: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+## Inspect / Test with the Dev UI
+
+```bash
+mcp dev server.py --with "mcp[cli]"
+```
+
+The inspector opens in the browser and lets you call every tool manually — no Claude Desktop needed for quick testing.
 
 ## Connect to Claude Desktop
 
@@ -34,8 +49,13 @@ Add this block to your `claude_desktop_config.json`:
 {
   "mcpServers": {
     "git-mcp": {
-      "command": "python",
-      "args": ["/absolute/path/to/server.py"]
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/absolute/path/to/mcp-cli-assignment",
+        "run",
+        "server.py"
+      ]
     }
   }
 }
